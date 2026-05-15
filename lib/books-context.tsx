@@ -68,8 +68,8 @@ export function BooksProvider({ children }: { children: ReactNode }) {
             genre: bookData.genre,
             status: bookData.status,
             rating: bookData.rating,
-            start_date: bookData.startDate,
-            finish_date: bookData.finishDate,
+            start_date: bookData.startDate || null,
+            finish_date: bookData.finishDate || null,
             memo: bookData.memo,
           }
         ])
@@ -77,11 +77,15 @@ export function BooksProvider({ children }: { children: ReactNode }) {
 
       if (error) throw error
       
+      if (!data || data.length === 0) {
+        throw new Error('데이터를 저장했지만 반환된 정보가 없습니다.')
+      }
+      
       const newBook = mapBook(data[0])
       setBooks((prev) => [newBook, ...prev])
       return newBook
-    } catch (error) {
-      console.error('Error adding book:', error)
+    } catch (error: any) {
+      console.error('책 추가 중 오류 발생:', error.message)
       throw error
     }
   }, [])
@@ -95,8 +99,8 @@ export function BooksProvider({ children }: { children: ReactNode }) {
       if (updates.genre !== undefined) dbUpdates.genre = updates.genre
       if (updates.status !== undefined) dbUpdates.status = updates.status
       if (updates.rating !== undefined) dbUpdates.rating = updates.rating
-      if (updates.startDate !== undefined) dbUpdates.start_date = updates.startDate
-      if (updates.finishDate !== undefined) dbUpdates.finish_date = updates.finishDate
+      if (updates.startDate !== undefined) dbUpdates.start_date = updates.startDate || null
+      if (updates.finishDate !== undefined) dbUpdates.finish_date = updates.finishDate || null
       if (updates.memo !== undefined) dbUpdates.memo = updates.memo
 
       const { error } = await supabase
