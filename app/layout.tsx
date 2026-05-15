@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Geist } from 'next/font/google'
 import { Lora } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { BooksProvider } from '@/lib/books-context'
 import './globals.css'
 
 const geist = Geist({
@@ -29,8 +30,10 @@ export default function RootLayout({
   return (
     <html lang="ko" className={`${geist.variable} ${lora.variable} bg-background`}>
       <body className="font-sans antialiased">
-        {children}
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        <BooksProvider>
+          {children}
+          {process.env.NODE_ENV === 'production' && <Analytics />}
+        </BooksProvider>
       </body>
     </html>
   )
